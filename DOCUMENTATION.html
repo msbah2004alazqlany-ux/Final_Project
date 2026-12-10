@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توثيق مشروع محوّل العملات</title>
+<style>
+@page{size:A4;margin:18mm}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.9;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1a1a1a;direction:rtl;text-align:right}
+h1{text-align:center;border-bottom:3px solid #1f4e79;padding-bottom:.4rem;color:#1f4e79}
+h2{color:#1f4e79;border-right:5px solid #1f4e79;padding-right:.6rem;margin-top:2rem}
+h3{color:#2e6da4}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid #c8d3df;padding:.45rem .7rem;text-align:right;vertical-align:top}
+th{background:#1f4e79;color:#fff}
+tr:nth-child(even) td{background:#f4f7fb}
+code{direction:ltr;unicode-bidi:embed;background:#eef2f7;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:.9em}
+blockquote{margin:1rem 0;padding:.6rem 1rem;background:#f4f7fb;border-right:4px solid #2e6da4;border-left:0}
+hr{border:0;border-top:1px solid #d5dde6;margin:2rem 0}
+tr,h2,h3{page-break-inside:avoid}
+</style></head><body><h1>توثيق مشروع محوّل العملات</h1>
+<h2>1. بيانات الطالب والمشروع</h2>
+<table>
+<thead>
+<tr>
+<th>البند</th>
+<th>التفاصيل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الطالب</td>
+<td>Musbah Mohammed Musbah Al-Askalani</td>
+</tr>
+<tr>
+<td>الرقم الجامعي</td>
+<td><code>1320222402</code></td>
+</tr>
+<tr>
+<td>الجامعة</td>
+<td>Al-Aqsa University — Gaza</td>
+</tr>
+<tr>
+<td>التخصص</td>
+<td>Management Information Systems (Faculty of Administration and Finance)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>نبذة عن المشروع:</strong> تطبيق مكتبي يعمل دون اتصال بالإنترنت، مكتوب بلغة C# باستخدام Windows Forms على .NET Framework 4.8.</p>
+<ul>
+<li><strong>التخزين:</strong> ملفات JSON فقط، دون قاعدة بيانات.</li>
+<li><strong>الواجهة:</strong> من اليمين إلى اليسار (RTL).</li>
+<li><strong>بيانات الدخول:</strong> اسم المستخدم <code>Admin</code> وكلمة المرور <code>123</code>.</li>
+</ul>
+<hr />
+<h2>2. الوظائف والبيانات</h2>
+<h3>الواجهة والتنقل</h3>
+<ul>
+<li>تسجيل الدخول والتنقل بين الصفحات.</li>
+<li>عرض أسعار العملات في جدول من ثلاثة أعمدة، مع إظهار السعر بأربع منازل عشرية.</li>
+</ul>
+<h3>التحويل</h3>
+<p>يُحسب التحويل بالصيغة الآتية:</p>
+<blockquote>
+<p><strong>القيمة = المبلغ × سعر العملة المستهدفة مقابل الدولار ÷ سعر عملة المصدر مقابل الدولار</strong></p>
+</blockquote>
+<h3>الأزواج المفضلة</h3>
+<ul>
+<li>تُحفظ خلال الجلسة الحالية فقط.</li>
+<li>الزوج المرتب فريد؛ لذلك يُعامل ترتيب العملتين كجزء من الزوج.</li>
+</ul>
+<h3>السجل التاريخي</h3>
+<ul>
+<li>يعرض رسمًا تاريخيًا، ويحسب عدد القيم والحد الأدنى والحد الأقصى والمتوسط.</li>
+<li>تستبعد هذه الحسابات التواريخ التي لا تتوفر لها قيمة.</li>
+</ul>
+<h3>ملفات البيانات</h3>
+<p>يحتوي مجلد البيانات على <strong>تسعة</strong> ملفات JSON يومية:</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الفترة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ملفات الأيام</td>
+<td>من <code>2026-12-01</code> إلى <code>2026-12-05</code></td>
+</tr>
+<tr>
+<td>ملفات الأسعار</td>
+<td>من <code>2026-12-06</code> إلى <code>2026-12-09</code></td>
+</tr>
+</tbody>
+</table>
+<p>يتضمن كل ملف <strong>11 عملة</strong>، ويكون الدولار عملة الأساس.</p>
+<hr />
+<h2>3. بنية البرنامج</h2>
+<h3>مكوّنات الحل</h3>
+<table>
+<thead>
+<tr>
+<th>المشروع</th>
+<th>النوع</th>
+<th>الإطار المستهدف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CurrencyConverter.Core</code></td>
+<td>مكتبة أساسية</td>
+<td><code>netstandard2.0</code></td>
+</tr>
+<tr>
+<td>تطبيق Windows Forms</td>
+<td>واجهة المستخدم</td>
+<td>.NET Framework 4.8</td>
+</tr>
+<tr>
+<td><code>CoreChecks</code></td>
+<td>برنامج فحوص (console harness)</td>
+<td><code>net8.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3>أنواع المكتبة الأساسية</h3>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الدور</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DailyRates</code></td>
+<td>بيانات الأسعار اليومية</td>
+</tr>
+<tr>
+<td><code>CurrencyArchive</code></td>
+<td>مجموعة بيانات الأيام</td>
+</tr>
+<tr>
+<td><code>IRateRepository</code></td>
+<td>تعريف التعامل مع مصدر الأسعار</td>
+</tr>
+<tr>
+<td><code>JsonRateRepository</code></td>
+<td>قراءة ملفات JSON</td>
+</tr>
+<tr>
+<td><code>CurrencyConverterService</code></td>
+<td>حساب التحويل</td>
+</tr>
+<tr>
+<td><code>HistoricalAnalysisService</code></td>
+<td>التحليل التاريخي</td>
+</tr>
+<tr>
+<td><code>FavouritePairCollection</code></td>
+<td>مجموعة الأزواج المفضلة</td>
+</tr>
+<tr>
+<td><code>CurrencyPair</code></td>
+<td>تمثيل زوج مرتب من العملات</td>
+</tr>
+<tr>
+<td><code>RatePoint</code></td>
+<td>تمثيل نقطة سعر تاريخية</td>
+</tr>
+<tr>
+<td><code>AnalysisSummary</code></td>
+<td>نتائج ملخص التحليل</td>
+</tr>
+</tbody>
+</table>
+<h3>مكوّنات واجهة Windows Forms</h3>
+<table>
+<thead>
+<tr>
+<th>المكوّن</th>
+<th>الدور</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LoginForm</code></td>
+<td>نموذج تسجيل الدخول</td>
+</tr>
+<tr>
+<td><code>MainForm</code></td>
+<td>النموذج الرئيسي</td>
+</tr>
+<tr>
+<td><code>ContentPage</code></td>
+<td>الصفحة الأساسية المجردة</td>
+</tr>
+<tr>
+<td><code>HomePage</code> · <code>RatesPage</code> · <code>ConverterPage</code> · <code>FavouritesPage</code> · <code>HistoricalPage</code></td>
+<td>صفحات التطبيق</td>
+</tr>
+<tr>
+<td><code>LineChartControl</code></td>
+<td>الرسم البياني</td>
+</tr>
+<tr>
+<td><code>SessionState</code></td>
+<td>حالة الجلسة</td>
+</tr>
+</tbody>
+</table>
+<h3>هياكل البيانات</h3>
+<table>
+<thead>
+<tr>
+<th>الهيكل</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SortedList&lt;DateTime, DailyRates&gt;</code></td>
+<td>ترتيب الأيام في الأرشيف</td>
+</tr>
+<tr>
+<td><code>Dictionary&lt;string, decimal&gt;</code></td>
+<td>ربط رمز العملة بسعرها في كل سجل</td>
+</tr>
+<tr>
+<td><code>List&lt;CurrencyPair&gt;</code></td>
+<td>حفظ الأزواج في <code>FavouritePairCollection</code></td>
+</tr>
+<tr>
+<td><code>List&lt;RatePoint&gt;</code></td>
+<td>قيم الرسم التاريخي</td>
+</tr>
+</tbody>
+</table>
+<h3>مبادئ البرمجة كائنية التوجّه</h3>
+<ul>
+<li><strong>الإخفاء (Encapsulation):</strong> تخفي <code>DailyRates</code> قاموس الأسعار خلف واجهة للقراءة فقط.</li>
+<li><strong>التجريد (Abstraction):</strong> تفصل <code>IRateRepository</code> منطق العمل عن قراءة الملفات.</li>
+<li><strong>الوراثة (Inheritance):</strong> ترث صفحات الواجهة من <code>ContentPage</code> المجردة.</li>
+<li><strong>تعدد الأشكال (Polymorphism):</strong> يستدعي <code>MainForm</code> الدالة المجردة <code>RefreshPage</code> عبر النوع الأساسي، فتعمل النسخة المناسبة لكل صفحة.</li>
+</ul>
+<hr />
+<h2>4. البناء والتشغيل في Visual Studio</h2>
+<ol>
+<li>افتح ملف الحل في Visual Studio، واستعد حزم NuGet المطلوبة ومنها <code>Newtonsoft.Json</code> عند طلب الاستعادة.</li>
+<li>تحقق من استهداف المكتبة الأساسية <code>netstandard2.0</code> وتطبيق Windows Forms لـ .NET Framework 4.8، ومن توفر أدوات الاستهداف اللازمة.</li>
+<li>اختر مشروع Windows Forms مشروعًا لبدء التشغيل، ثم ابنِ الحل وشغّل التطبيق.</li>
+<li>سجّل الدخول باستخدام <code>Admin</code> وكلمة المرور <code>123</code>.</li>
+<li>لتشغيل الفحوص المضمّنة، اختر <code>CoreChecks</code> مشروع بدء التشغيل وشغّله (يستهدف <code>net8.0</code>، ويتطلب تثبيت .NET 8 SDK).</li>
+</ol>
+<blockquote>
+<p><strong>حالة التحقق:</strong> بُني الحل في وضع Release بنجاح، واجتازت اختبارات <code>CoreChecks</code> المضمّنة. اختبار الواجهات يدويًا يتطلب تشغيل التطبيق على Windows.</p>
+</blockquote>
+<hr />
+<h2>5. حالات القبول</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الحالة</th>
+<th>الخطوات</th>
+<th>النتيجة المتوقعة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>تسجيل الدخول</td>
+<td>الدخول بـ <code>Admin</code> / <code>123</code>، ثم تجربة كلمة مرور خاطئة</td>
+<td>عند الفشل لا تُفتح الشاشة الرئيسية ويُمسح حقل كلمة المرور</td>
+</tr>
+<tr>
+<td>2</td>
+<td>عرض الأسعار</td>
+<td>عرض أسعار <code>2026-12-01</code> ثم <code>2026-12-05</code></td>
+<td>يتغير سعر <code>ILS</code> من <code>3.2482</code> إلى <code>3.2839</code>، ويظهر 11 رمزًا وثلاثة أعمدة فقط</td>
+</tr>
+<tr>
+<td>3</td>
+<td>التحويل</td>
+<td>تحويل مبلغ بين <code>USD</code> و<code>ILS</code> ثم تبديل العملتين</td>
+<td>تطبيق الصيغة المحددة، وقبول الصفر، ورفض القيم السالبة أو غير الرقمية</td>
+</tr>
+<tr>
+<td>4</td>
+<td>المفضلة</td>
+<td>إضافة <code>USD</code> ← <code>ILS</code> مرتين، ثم النقر المزدوج، ثم الحذف، ثم تسجيل الخروج</td>
+<td>يبقى صف واحد؛ النقر المزدوج يستخدم الزوج؛ الحذف يزيل المحدد؛ تُمسح المفضلة بعد الخروج</td>
+</tr>
+<tr>
+<td>5</td>
+<td>السجل التاريخي</td>
+<td>اختيار <code>ILS</code> والفترة <code>2026-12-01</code> إلى <code>2026-12-05</code></td>
+<td>خمس نقاط، وأعلى سعر <code>3.2904</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>استيراد JSON</td>
+<td>استيراد ملف صالح مع عدة ملفات، ثم ملف بتنسيق أو سعر غير صالح</td>
+<td>يُرفض الملف غير الصالح مع رسالة واضحة</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ملفات البيانات</td>
+<td>التحقق من الملفات التسعة</td>
+<td>كل ملف يحتوي 11 عملة ويستخدم الدولار أساسًا</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>اختبارات المنطق المضمّنة تفحص: الفرز، والتحويل، والمفضلة، والاستيراد، والإحصاءات، وعدم إنشاء قيم للأيام المفقودة.</p>
+</blockquote>
+<hr />
+<h2>6. نقاط مختصرة للمناقشة الشفهية</h2>
+<ul>
+<li><strong>التحقق من JSON:</strong> يقرأ <code>JsonRateRepository</code> الملفات باستخدام Newtonsoft.Json. يشرح الطالب كيف يتحقق التنفيذ من إمكان تحليل محتوى الملف وملاءمته لنموذج البيانات، وكيف يتعامل مع ملف غير صالح وفق الكود الفعلي.</li>
+<li><strong>تضمين الصفحات:</strong> تستضيف <code>MainForm</code> الصفحات داخل منطقة المحتوى، وتوفر <code>ContentPage</code> أساسًا مشتركًا لها. يُشرح كيف يستبدل التنقل محتوى المنطقة بالصفحة المختارة.</li>
+<li><strong>النقر المزدوج على الجدول:</strong> يربط <code>FavouritesPage</code> حدث النقر المزدوج بجدول المفضلة. يتجاهل المعالج رؤوس الأعمدة، ويقرأ العملتين من الصف المحدد لفتح شاشة التحويل.</li>
+<li><strong>الرسم التاريخي:</strong> يعرض <code>LineChartControl</code> نقاط الأسعار التاريخية. ترتبط النقاط بالتواريخ والقيم المتاحة، وتُعرض نتائج العدد والحدود والمتوسط مع استبعاد التواريخ المفقودة.</li>
+</ul></body></html>

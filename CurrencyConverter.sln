@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.Core", "CurrencyConverter.Core\CurrencyConverter.Core.csproj", "{EBCCB1EF-34E9-4E5C-931E-DD7FB4120FDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.WinForms", "CurrencyConverter.WinForms\CurrencyConverter.WinForms.csproj", "{07AF2CD0-5BE1-4ACB-B6AE-0DB7D608CE7B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.CoreChecks", "CurrencyConverter.CoreChecks\CurrencyConverter.CoreChecks.csproj", "{FAC58289-4E89-4578-9CF8-C16FE08A89DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EBCCB1EF-34E9-4E5C-931E-DD7FB4120FDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBCCB1EF-34E9-4E5C-931E-DD7FB4120FDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBCCB1EF-34E9-4E5C-931E-DD7FB4120FDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBCCB1EF-34E9-4E5C-931E-DD7FB4120FDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07AF2CD0-5BE1-4ACB-B6AE-0DB7D608CE7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07AF2CD0-5BE1-4ACB-B6AE-0DB7D608CE7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07AF2CD0-5BE1-4ACB-B6AE-0DB7D608CE7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07AF2CD0-5BE1-4ACB-B6AE-0DB7D608CE7B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FAC58289-4E89-4578-9CF8-C16FE08A89DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FAC58289-4E89-4578-9CF8-C16FE08A89DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FAC58289-4E89-4578-9CF8-C16FE08A89DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FAC58289-4E89-4578-9CF8-C16FE08A89DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
